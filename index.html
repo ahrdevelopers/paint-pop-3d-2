@@ -1,0 +1,54 @@
+<!-- 1750159062567 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="./patch/cloner-v27.js"></script>
+<title>Round Hit 3D</title>
+<link rel="stylesheet" href="https://g.vseigru.net/lib/game-loader/gd/mob/gameloader.css" />
+<script src="https://g.vseigru.net/lib/game-loader/gd/mob/gameloader.js"></script>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script>
+ function FitScreen(){
+       var w=530;
+       var h=750;
+       var availWidth=window.innerWidth;
+       var availHeight=window.innerHeight-45;
+     
+       var canvas = document.getElementById("#canvas");
+       if(availWidth/availHeight>w/h){
+         height = availHeight;
+         width = (height*w/h);
+      }else{
+         width = availWidth;
+         height = width*h/w;
+      }
+      canvas.width = width;
+      canvas.height = height;
+	  var firstDiv = document.getElementsByTagName('div')[0];
+	  var gameContainer = document.getElementById("game-container");
+      firstDiv.style.width=width + "px";
+      firstDiv.style.height=(height + 45) + "px";
+	  firstDiv.style.margin = "0 auto";
+      gameContainer.style.width=width + "px";
+      gameContainer.style.height=height + "px";	
+}	   
+</script>
+</head>
+<body style="margin:0px; padding:0px; overflow:hidden;" onfocus="FitScreen();" onload="FitScreen();" onresize="FitScreen();">
+<script type="text/javascript">
+      var options = {
+        author: "Vseigru",        
+		logo: "logo.jpg",
+        gameName: "Round Hit 3D",
+        gameUrl: "igry-gotovim-edu/25944-igra-gotovim-chipsy.html",
+        moreLink: ("http://vseigru.net"),
+        allowFullscreen: false,
+        locale: "ru_RU",
+        loader: "5.6.x",
+        loaderOptions: {"moduleJsonUrl": "Build/GD.json", "unityLoaderUrl": "Build/UnityLoader.js"},
+      };
+      GameInit.load(options);
+    </script>
+</body>
+</html>
